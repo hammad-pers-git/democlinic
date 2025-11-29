@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Counsel Clinic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Playfair Display"', 'serif'],
+              sans: ['"Inter"', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                beige: '#FFFDF5',
+                yellow: '#FCD34D',
+                yellowLight: '#FEF3C7',
+                green: '#00b67a', 
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body { background-color: #FFFDF5; }
+      /* Hide scrollbar for smooth sliding elements if needed */
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      .fade-enter { opacity: 0; }
+      .fade-enter-active { opacity: 1; transition: opacity 500ms ease-in; }
+      .fade-exit { opacity: 1; }
+      .fade-exit-active { opacity: 0; transition: opacity 500ms ease-in; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="font-sans text-gray-900 antialiased selection:bg-brand-yellow/30">
+    
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-[#FFFDF5]/90 backdrop-blur-md border-b border-stone-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Logo -->
+          <div class="flex-shrink-0 flex items-center">
+            <a href="#" class="font-serif text-2xl font-bold text-gray-900 tracking-tight">
+              Counsel Clinic
+            </a>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="#find-therapist" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">Find a Therapist</a>
+            <a href="#pricing" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">Pricing</a>
+            <a href="#faq" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">FAQ</a>
+            <a href="#blog" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">Blog</a>
+            <a href="#login" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">Login</a>
+            <button class="bg-transparent border border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white px-5 py-2 rounded-full font-medium transition-all duration-300">
+              Get Started
+            </button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden flex items-center">
+            <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+              <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 absolute w-full shadow-lg">
+        <div class="px-4 pt-2 pb-6 space-y-2">
+          <a href="#" class="block px-3 py-3 text-base font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-md">Find a Therapist</a>
+          <a href="#" class="block px-3 py-3 text-base font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-md">Pricing</a>
+          <a href="#" class="block px-3 py-3 text-base font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-md">FAQ</a>
+          <a href="#" class="block px-3 py-3 text-base font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-md">Blog</a>
+          <a href="#" class="block px-3 py-3 text-base font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-md">Login</a>
+          <div class="pt-2">
+            <button class="w-full bg-brand-yellow text-gray-900 px-5 py-3 rounded-md font-medium">Get Started</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-16 pb-12 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="font-serif text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+          Online therapy that works.
+        </h1>
+        <p class="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
+          The best psychologists in Dubai are here for you.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+            <!-- Card 1 -->
+            <div class="group relative rounded-2xl p-6 transition-all duration-300 hover:shadow-xl border border-yellow-200 bg-yellow-100">
+               <div class="aspect-square w-24 h-24 mx-auto rounded-full overflow-hidden mb-4 border-2 border-white shadow-sm">
+                  <img src="https://picsum.photos/id/64/300/300" alt="Kim Solis" class="w-full h-full object-cover" />
+               </div>
+               <h3 class="font-serif text-lg font-bold text-gray-900">Kim Solis</h3>
+               <p class="text-sm text-gray-500 mb-4">Child Psychologist</p>
+               <button class="flex items-center justify-center w-full space-x-2 text-sm font-semibold text-gray-800 group-hover:text-brand-yellow-dark transition-colors">
+                  <span>Get Started</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+               </button>
+            </div>
+            <!-- Card 2 -->
+            <div class="group relative rounded-2xl p-6 transition-all duration-300 hover:shadow-xl border border-stone-200 bg-white">
+               <div class="aspect-square w-24 h-24 mx-auto rounded-full overflow-hidden mb-4 border-2 border-white shadow-sm">
+                  <img src="https://picsum.photos/id/65/300/300" alt="Dr. Amelia Hart" class="w-full h-full object-cover" />
+               </div>
+               <h3 class="font-serif text-lg font-bold text-gray-900">Dr. Amelia Hart</h3>
+               <p class="text-sm text-gray-500 mb-4">Relationship Counselor</p>
+               <button class="flex items-center justify-center w-full space-x-2 text-sm font-semibold text-gray-800 group-hover:text-brand-yellow-dark transition-colors">
+                  <span>Get Started</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+               </button>
+            </div>
+            <!-- Card 3 -->
+            <div class="group relative rounded-2xl p-6 transition-all duration-300 hover:shadow-xl border border-stone-200 bg-white">
+               <div class="aspect-square w-24 h-24 mx-auto rounded-full overflow-hidden mb-4 border-2 border-white shadow-sm">
+                  <img src="https://picsum.photos/id/91/300/300" alt="Samuel Reed" class="w-full h-full object-cover" />
+               </div>
+               <h3 class="font-serif text-lg font-bold text-gray-900">Samuel Reed</h3>
+               <p class="text-sm text-gray-500 mb-4">Family Therapist</p>
+               <button class="flex items-center justify-center w-full space-x-2 text-sm font-semibold text-gray-800 group-hover:text-brand-yellow-dark transition-colors">
+                  <span>Get Started</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+               </button>
+            </div>
+            <!-- Card 4 -->
+            <div class="group relative rounded-2xl p-6 transition-all duration-300 hover:shadow-xl border border-stone-200 bg-white">
+               <div class="aspect-square w-24 h-24 mx-auto rounded-full overflow-hidden mb-4 border-2 border-white shadow-sm">
+                  <img src="https://picsum.photos/id/338/300/300" alt="Dr. Nina Cole" class="w-full h-full object-cover" />
+               </div>
+               <h3 class="font-serif text-lg font-bold text-gray-900">Dr. Nina Cole</h3>
+               <p class="text-sm text-gray-500 mb-4">Teen Psychologist</p>
+               <button class="flex items-center justify-center w-full space-x-2 text-sm font-semibold text-gray-800 group-hover:text-brand-yellow-dark transition-colors">
+                  <span>Get Started</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+               </button>
+            </div>
+        </div>
+
+        <!-- Trusted By -->
+        <div class="border-t border-gray-200 pt-10">
+          <p class="text-sm text-gray-500 mb-6 uppercase tracking-wider">Internationally certified specialists from</p>
+          <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 grayscale">
+             <div class="text-xl font-bold font-serif text-gray-400 flex items-center"><span class="border-2 border-gray-300 px-3 py-1 rounded">ADNOC</span></div>
+             <div class="text-xl font-bold font-serif text-gray-400 flex items-center"><span class="border-2 border-gray-300 px-3 py-1 rounded">DEWA</span></div>
+             <div class="text-xl font-bold font-serif text-gray-400 flex items-center"><span class="border-2 border-gray-300 px-3 py-1 rounded">Dubai Police</span></div>
+             <div class="text-xl font-bold font-serif text-gray-400 flex items-center"><span class="border-2 border-gray-300 px-3 py-1 rounded">ICF</span></div>
+             <div class="text-xl font-bold font-serif text-gray-400 flex items-center"><span class="border-2 border-gray-300 px-3 py-1 rounded">NHS</span></div>
+             <div class="text-xl font-bold font-serif text-gray-400 flex items-center"><span class="border-2 border-gray-300 px-3 py-1 rounded">Tawam Hospital</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row items-center gap-16">
+          <!-- Left Content -->
+          <div class="flex-1 space-y-8">
+            <h2 class="font-serif text-4xl font-bold text-gray-900 leading-tight">All you need for a happier you</h2>
+            <p class="text-gray-600 text-lg">Whether navigating stress, anxiety, depression, or needing someone to talk to, find professional help and a place to express yourself openly.</p>
+            <ul class="space-y-5">
+                <li class="flex items-center space-x-3 text-gray-700">
+                  <div class="text-green-600 flex-shrink-0"><i data-lucide="check-circle-2" class="w-6 h-6 fill-green-50"></i></div>
+                  <span class="font-medium">100% Private. Always confidential</span>
+                </li>
+                <li class="flex items-center space-x-3 text-gray-700">
+                  <div class="text-green-600 flex-shrink-0"><i data-lucide="check-circle-2" class="w-6 h-6 fill-green-50"></i></div>
+                  <span class="font-medium">Highly qualified therapists</span>
+                </li>
+                <li class="flex items-center space-x-3 text-gray-700">
+                  <div class="text-green-600 flex-shrink-0"><i data-lucide="check-circle-2" class="w-6 h-6 fill-green-50"></i></div>
+                  <span class="font-medium">Online or in-person sessions</span>
+                </li>
+                <li class="flex items-center space-x-3 text-gray-700">
+                  <div class="text-green-600 flex-shrink-0"><i data-lucide="check-circle-2" class="w-6 h-6 fill-green-50"></i></div>
+                  <span class="font-medium">Available in English & Arabic</span>
+                </li>
+                <li class="flex items-center space-x-3 text-gray-700">
+                  <div class="text-green-600 flex-shrink-0"><i data-lucide="check-circle-2" class="w-6 h-6 fill-green-50"></i></div>
+                  <span class="font-medium">Tailored treatment plans</span>
+                </li>
+            </ul>
+            <div class="pt-4">
+               <button class="bg-brand-yellow hover:bg-yellow-400 text-gray-900 px-8 py-3 rounded-full font-semibold transition-colors shadow-sm">Take 1 minute assessment</button>
+            </div>
+          </div>
+          
+          <!-- Right Content -->
+          <div class="flex-1 w-full flex flex-col sm:flex-row gap-6 justify-center lg:justify-end">
+             <div class="bg-[#FEF3C7] rounded-lg p-8 flex flex-col items-center justify-center text-center aspect-square min-w-[240px]">
+                <span class="text-xs font-bold tracking-widest text-gray-500 mb-2 uppercase">Feel Better In</span>
+                <span class="font-serif text-4xl font-bold text-gray-900 mb-1">4 Weeks</span>
+             </div>
+             <div class="flex flex-col gap-6">
+                <div class="bg-[#FFFDF5] border border-stone-100 rounded-lg p-6 h-1/3 w-[240px] hidden sm:block"></div>
+                <div class="bg-[#FEF3C7] rounded-lg p-8 flex flex-col items-center justify-center text-center flex-grow min-w-[240px]">
+                  <span class="text-xs font-bold tracking-widest text-gray-500 mb-2 uppercase">Starting From</span>
+                  <span class="font-serif text-4xl font-bold text-gray-900">50 USD</span>
+                </div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Therapist Grid -->
+    <section class="py-20 bg-[#FFFDF5]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row gap-12 mb-12">
+          <div class="lg:w-1/3">
+            <h2 class="font-serif text-4xl font-bold text-gray-900 mb-6">Meet our licensed therapists</h2>
+            <p class="text-gray-600 mb-6">Our network of licensed therapists have specialisations in 150+ mental health needs.</p>
+            <div class="flex flex-wrap gap-2 mb-8">
+               <span class="px-3 py-1 bg-white border border-stone-200 rounded-full text-xs text-gray-600">Anxiety & Stress</span>
+               <span class="px-3 py-1 bg-white border border-stone-200 rounded-full text-xs text-gray-600">Depression</span>
+               <span class="px-3 py-1 bg-white border border-stone-200 rounded-full text-xs text-gray-600">Relationship Issues</span>
+               <span class="px-3 py-1 bg-white border border-stone-200 rounded-full text-xs text-gray-600">Family Issues</span>
+               <span class="px-3 py-1 bg-white border border-stone-200 rounded-full text-xs text-gray-600">Grief</span>
+               <span class="px-3 py-1 bg-white border border-stone-200 rounded-full text-xs text-gray-600">Self-Esteem</span>
+               <span class="px-3 py-1 bg-white border border-stone-200 rounded-full text-xs text-gray-600">Life Transitions</span>
+               <span class="px-3 py-1 text-xs text-gray-400">+76 more</span>
+            </div>
+            <div class="flex gap-4">
+              <button class="bg-brand-yellow hover:bg-yellow-400 text-gray-900 px-6 py-3 rounded-full text-sm font-semibold transition-colors">Get matched to a therapist</button>
+              <button class="bg-white border border-stone-300 hover:border-gray-400 text-gray-900 px-6 py-3 rounded-full text-sm font-semibold transition-colors">Explore therapists on my own</button>
+            </div>
+          </div>
+          <div class="lg:w-2/3">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="relative group overflow-hidden rounded-xl aspect-[3/4]">
+                  <img src="https://picsum.photos/id/342/400/500" alt="Dr. Ava Mitchell" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                    <p class="text-white text-sm font-medium text-center">Dr. Ava Mitchell</p>
+                  </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-xl aspect-[3/4]">
+                  <img src="https://picsum.photos/id/338/400/500" alt="Noah Jensen" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                    <p class="text-white text-sm font-medium text-center">Noah Jensen</p>
+                  </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-xl aspect-[3/4]">
+                  <img src="https://picsum.photos/id/64/400/500" alt="Dr. Rachel Kim" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                    <p class="text-white text-sm font-medium text-center">Dr. Rachel Kim</p>
+                  </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-xl aspect-[3/4]">
+                  <img src="https://picsum.photos/id/65/400/500" alt="Olivia Carter" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                    <p class="text-white text-sm font-medium text-center">Olivia Carter</p>
+                  </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-xl aspect-[3/4]">
+                  <img src="https://picsum.photos/id/177/400/500" alt="Daniel Brooks" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                    <p class="text-white text-sm font-medium text-center">Daniel Brooks</p>
+                  </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-xl aspect-[3/4]">
+                  <img src="https://picsum.photos/id/325/400/500" alt="Ella Thompson" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                    <p class="text-white text-sm font-medium text-center">Ella Thompson</p>
+                  </div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="py-16 bg-white border-t border-stone-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="font-serif text-3xl font-bold text-gray-900 mb-12">We value your trust</h2>
+        
+        <div class="flex justify-center items-center mb-10 space-x-2">
+            <span class="text-2xl font-bold text-gray-500"><span class="text-blue-500">G</span>oogle</span>
+            <div class="h-6 w-px bg-gray-300 mx-4"></div>
+            <span class="text-2xl font-bold text-gray-900 flex items-center">
+               <i data-lucide="star" class="w-6 h-6 text-brand-green fill-brand-green mr-1"></i> Trustpilot
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Review 1 -->
+            <div class="bg-white p-6 rounded-xl border border-stone-100 shadow-sm text-left hover:shadow-md transition-shadow">
+              <div class="flex items-center space-x-2 mb-3">
+                 <div class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs bg-blue-500">G</div>
+                 <div>
+                    <div class="font-bold text-sm text-gray-900">Sarah L.</div>
+                    <div class="text-xs text-gray-400">a month ago</div>
+                 </div>
+              </div>
+              <p class="text-gray-600 italic text-sm mb-4 line-clamp-3">"Amazing therapists and excellent service."</p>
+              <a href="#" class="text-xs text-gray-400 hover:text-gray-600 font-medium">Read more</a>
+            </div>
+            <!-- Review 2 -->
+            <div class="bg-white p-6 rounded-xl border border-stone-100 shadow-sm text-left hover:shadow-md transition-shadow">
+              <div class="flex items-center space-x-2 mb-3">
+                 <div class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs bg-brand-green">T</div>
+                 <div>
+                    <div class="font-bold text-sm text-gray-900">Michael R.</div>
+                    <div class="text-xs text-gray-400">a month ago</div>
+                 </div>
+              </div>
+              <p class="text-gray-600 italic text-sm mb-4 line-clamp-3">"Helped me through a very difficult phase."</p>
+              <a href="#" class="text-xs text-gray-400 hover:text-gray-600 font-medium">Read more</a>
+            </div>
+            <!-- Review 3 -->
+            <div class="bg-white p-6 rounded-xl border border-stone-100 shadow-sm text-left hover:shadow-md transition-shadow">
+              <div class="flex items-center space-x-2 mb-3">
+                 <div class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs bg-blue-500">G</div>
+                 <div>
+                    <div class="font-bold text-sm text-gray-900">Aisha K.</div>
+                    <div class="text-xs text-gray-400">a month ago</div>
+                 </div>
+              </div>
+              <p class="text-gray-600 italic text-sm mb-4 line-clamp-3">"Professional, caring, and effective."</p>
+              <a href="#" class="text-xs text-gray-400 hover:text-gray-600 font-medium">Read more</a>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="py-20 bg-[#FFFDF5]">
+       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+         <h2 class="font-serif text-4xl font-bold text-gray-900 mb-4">It’s easy to get started</h2>
+         <p class="text-gray-600 mb-12">Start your wellness journey in 4 simple steps.</p>
+
+         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+             <div class="bg-orange-50/50 rounded-lg p-6 relative border-l-4 border-transparent hover:border-brand-yellow transition-all">
+                <div class="text-brand-yellow font-serif text-6xl font-bold opacity-20 absolute top-2 right-4 pointer-events-none">1</div>
+                <div class="mb-4 text-gray-700"><i data-lucide="file-text" class="w-8 h-8" stroke-width="1.5"></i></div>
+                <h3 class="font-bold text-gray-900 mb-2">1. Choose a Therapist</h3>
+                <p class="text-sm text-gray-600">Find a specialist that fits your needs.</p>
+             </div>
+             <div class="bg-orange-50/50 rounded-lg p-6 relative border-l-4 border-transparent hover:border-brand-yellow transition-all">
+                <div class="text-brand-yellow font-serif text-6xl font-bold opacity-20 absolute top-2 right-4 pointer-events-none">2</div>
+                <div class="mb-4 text-gray-700"><i data-lucide="users" class="w-8 h-8" stroke-width="1.5"></i></div>
+                <h3 class="font-bold text-gray-900 mb-2">2. Book a Session</h3>
+                <p class="text-sm text-gray-600">Pick a date & time that works for you.</p>
+             </div>
+             <div class="bg-orange-50/50 rounded-lg p-6 relative border-l-4 border-transparent hover:border-brand-yellow transition-all">
+                <div class="text-brand-yellow font-serif text-6xl font-bold opacity-20 absolute top-2 right-4 pointer-events-none">3</div>
+                <div class="mb-4 text-gray-700"><i data-lucide="calendar" class="w-8 h-8" stroke-width="1.5"></i></div>
+                <h3 class="font-bold text-gray-900 mb-2">3. Start Therapy</h3>
+                <p class="text-sm text-gray-600">Begin your healing journey with experts.</p>
+             </div>
+             <div class="bg-orange-50/50 rounded-lg p-6 relative border-l-4 border-transparent hover:border-brand-yellow transition-all">
+                <div class="text-brand-yellow font-serif text-6xl font-bold opacity-20 absolute top-2 right-4 pointer-events-none">4</div>
+                <div class="mb-4 text-gray-700"><i data-lucide="heart" class="w-8 h-8" stroke-width="1.5"></i></div>
+                <h3 class="font-bold text-gray-900 mb-2">4. See Results</h3>
+                <p class="text-sm text-gray-600">Feel better with a guided therapeutic plan.</p>
+             </div>
+         </div>
+
+         <div class="mt-12 flex gap-4">
+            <button class="bg-brand-yellow hover:bg-yellow-400 text-gray-900 px-8 py-3 rounded-md font-semibold transition-colors">Get started</button>
+            <button class="border border-stone-300 bg-white hover:bg-gray-50 text-gray-900 px-8 py-3 rounded-md font-semibold transition-colors">Unsure? Talk to a specialist</button>
+         </div>
+       </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="py-20 bg-[#FFFDF5]">
+       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 class="font-serif text-4xl font-bold text-gray-900 mb-12">More than just therapy</h2>
+          
+          <div class="overflow-x-auto">
+              <div class="inline-block min-w-full align-middle">
+                  <div class="grid grid-cols-4 gap-4 mb-4 items-end">
+                     <div class="text-left"></div>
+                     <div class="bg-[#D1FAE5] py-3 rounded-t-lg font-bold text-green-900">Counsel Clinic</div>
+                     <div class="bg-[#E0F2FE] py-3 rounded-t-lg font-bold text-blue-900">Other Platforms</div>
+                     <div class="bg-[#E5E7EB] py-3 rounded-t-lg font-bold text-gray-700">In-person</div>
+                  </div>
+
+                  <div class="space-y-2">
+                     <!-- Rows -->
+                     <div class="grid grid-cols-4 gap-4 items-center p-4 rounded-lg bg-orange-50/50">
+                         <div class="text-left font-medium text-gray-700 text-sm md:text-base">Licensed therapists</div>
+                         <div class="flex justify-center"><div class="bg-green-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div></div>
+                         <div class="flex justify-center"></div>
+                         <div class="flex justify-center"><div class="bg-gray-200 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-gray-600"></i></div></div>
+                     </div>
+                     <div class="grid grid-cols-4 gap-4 items-center p-4 rounded-lg bg-white">
+                         <div class="text-left font-medium text-gray-700 text-sm md:text-base">No travel / wait time</div>
+                         <div class="flex justify-center"><div class="bg-green-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div></div>
+                         <div class="flex justify-center"></div>
+                         <div class="flex justify-center"></div>
+                     </div>
+                     <div class="grid grid-cols-4 gap-4 items-center p-4 rounded-lg bg-orange-50/50">
+                         <div class="text-left font-medium text-gray-700 text-sm md:text-base">Personalized therapy plans</div>
+                         <div class="flex justify-center"><div class="bg-green-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div></div>
+                         <div class="flex justify-center"><div class="bg-blue-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-blue-700"></i></div></div>
+                         <div class="flex justify-center"></div>
+                     </div>
+                     <div class="grid grid-cols-4 gap-4 items-center p-4 rounded-lg bg-white">
+                         <div class="text-left font-medium text-gray-700 text-sm md:text-base">Video sessions</div>
+                         <div class="flex justify-center"><div class="bg-green-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div></div>
+                         <div class="flex justify-center"><div class="bg-blue-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-blue-700"></i></div></div>
+                         <div class="flex justify-center"></div>
+                     </div>
+                     <div class="grid grid-cols-4 gap-4 items-center p-4 rounded-lg bg-orange-50/50">
+                         <div class="text-left font-medium text-gray-700 text-sm md:text-base">100% privacy guaranteed</div>
+                         <div class="flex justify-center"><div class="bg-green-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div></div>
+                         <div class="flex justify-center"></div>
+                         <div class="flex justify-center"><div class="bg-gray-200 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-gray-600"></i></div></div>
+                     </div>
+                     <div class="grid grid-cols-4 gap-4 items-center p-4 rounded-lg bg-white">
+                         <div class="text-left font-medium text-gray-700 text-sm md:text-base">Client-first support</div>
+                         <div class="flex justify-center"><div class="bg-green-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div></div>
+                         <div class="flex justify-center"></div>
+                         <div class="flex justify-center"></div>
+                     </div>
+                     <div class="grid grid-cols-4 gap-4 items-center p-4 rounded-lg bg-orange-50/50">
+                         <div class="text-left font-medium text-gray-700 text-sm md:text-base">Free first session</div>
+                         <div class="flex justify-center"><div class="bg-green-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div></div>
+                         <div class="flex justify-center"></div>
+                         <div class="flex justify-center"></div>
+                     </div>
+                     <div class="grid grid-cols-4 gap-4 items-center p-4 rounded-lg bg-white">
+                         <div class="text-left font-medium text-gray-700 text-sm md:text-base">Free therapist switching</div>
+                         <div class="flex justify-center"><div class="bg-green-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div></div>
+                         <div class="flex justify-center"></div>
+                         <div class="flex justify-center"></div>
+                     </div>
+                     <div class="grid grid-cols-4 gap-4 items-center p-4 rounded-lg bg-orange-50/50">
+                         <div class="text-left font-medium text-gray-700 text-sm md:text-base">Multilingual, culturally sensitive therapists</div>
+                         <div class="flex justify-center"><div class="bg-green-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div></div>
+                         <div class="flex justify-center"></div>
+                         <div class="flex justify-center"></div>
+                     </div>
+                     <div class="grid grid-cols-4 gap-4 items-center p-4 rounded-lg bg-white">
+                         <div class="text-left font-medium text-gray-700 text-sm md:text-base">Flexible cancellation and rescheduling</div>
+                         <div class="flex justify-center"><div class="bg-green-100 p-1 rounded-full"><i data-lucide="check" class="w-4 h-4 text-green-700"></i></div></div>
+                         <div class="flex justify-center"></div>
+                         <div class="flex justify-center"></div>
+                     </div>
+                  </div>
+              </div>
+          </div>
+       </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-20 bg-[#FFFDF5] rounded-b-[50%] scale-x-150"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+            <h2 class="font-serif text-4xl font-bold text-gray-900 mb-16">Clients love our care</h2>
+            <div class="flex flex-col lg:flex-row gap-12 items-start">
+                <div class="lg:w-2/3">
+                    <p id="testimonial-text" class="text-lg md:text-xl text-gray-700 leading-relaxed italic mb-8 fade-enter-active">
+                        "Having never tried therapy before I was initially hesitant but given how helpful friends had found it, I decided to give it a go. Amalina helped me worked through a big life decision in a caring and practical way. I felt immediately comfortable talking to her."
+                    </p>
+                    <div class="flex flex-wrap gap-8 items-center border-t border-gray-100 pt-8">
+                         <div class="testimonial-avatar flex items-center space-x-3 opacity-100 cursor-pointer transition-opacity" onclick="setTestimonial(0)">
+                            <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-brand-yellow">
+                                <img src="https://picsum.photos/id/330/100/100" alt="Amalina Yahya" />
+                            </div>
+                            <div class="text-sm">
+                                <p class="font-bold text-gray-900">Amalina Yahya</p>
+                                <p class="text-xs text-gray-500">Verified Client</p>
+                            </div>
+                         </div>
+                         <div class="testimonial-avatar flex items-center space-x-3 opacity-50 hover:opacity-100 cursor-pointer transition-opacity" onclick="setTestimonial(1)">
+                            <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-transparent">
+                                <img src="https://picsum.photos/id/331/100/100" alt="Tiago Dias" />
+                            </div>
+                            <div class="text-sm">
+                                <p class="font-bold text-gray-900">Tiago Dias</p>
+                                <p class="text-xs text-gray-500">Verified Client</p>
+                            </div>
+                         </div>
+                         <div class="testimonial-avatar flex items-center space-x-3 opacity-50 hover:opacity-100 cursor-pointer transition-opacity" onclick="setTestimonial(2)">
+                            <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-transparent">
+                                <img src="https://picsum.photos/id/332/100/100" alt="Clarina du Plessis" />
+                            </div>
+                            <div class="text-sm">
+                                <p class="font-bold text-gray-900">Clarina du Plessis</p>
+                                <p class="text-xs text-gray-500">Verified Client</p>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/3 flex justify-end relative">
+                     <div class="font-serif text-[200px] leading-none text-brand-yellow/20 font-bold select-none absolute -top-20 -right-10">99</div>
+                </div>
+            </div>
+            <div class="flex justify-end mt-8 gap-2">
+                <button onclick="prevTestimonial()" class="p-2 bg-gray-100 hover:bg-gray-200 rounded text-gray-600"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                <button onclick="nextTestimonial()" class="p-2 bg-brand-yellow hover:bg-yellow-400 rounded text-gray-900"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-4xl font-bold text-center text-gray-900 mb-16">Confused? We've got you!</h2>
+        <div class="bg-[#FFFDF5] rounded-3xl p-8 md:p-12 border border-brand-yellow/30 shadow-lg relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1/2 h-full hidden md:flex items-center justify-center">
+                 <div class="bg-brand-yellow/20 rounded-full w-80 h-80 flex items-center justify-center">
+                     <div class="text-center p-6">
+                         <i data-lucide="message-circle" class="w-16 h-16 text-brand-yellow mx-auto mb-2"></i>
+                         <p class="font-serif text-xl font-bold text-gray-700">Chat with us</p>
+                     </div>
+                 </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="hidden md:block"></div> 
+                <div>
+                    <h3 className="font-serif text-2xl font-bold text-gray-900 mb-6">Get matched with a therapist</h3>
+                    <form class="space-y-4" onsubmit="event.preventDefault(); alert('Thank you!');">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-500 mb-1">Mobile number (Whatsapp)</label>
+                            <div class="flex">
+                                <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm">+971</span>
+                                <input type="tel" class="flex-1 min-w-0 block w-full px-3 py-2 rounded-r-md border border-gray-300 focus:ring-brand-yellow focus:border-brand-yellow sm:text-sm" placeholder="5X XXXXXXX" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-500 mb-1">Name</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i data-lucide="user" class="w-4 h-4 text-gray-400"></i>
+                                </div>
+                                <input type="text" class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:ring-brand-yellow focus:border-brand-yellow sm:text-sm" placeholder="Your name" />
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-gray-900 bg-brand-yellow hover:bg-yellow-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-yellow mt-6">Submit</button>
+                        <p class="text-xs text-gray-500 mt-2 text-center">Note: We don't share your information with anyone.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-4xl font-bold text-center text-gray-900 mb-12">Have a question?</h2>
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden faq-item">
+                    <button class="w-full px-6 py-4 text-left bg-white hover:bg-gray-50 flex justify-between items-center focus:outline-none faq-button">
+                        <span class="font-medium text-gray-900">What is Counsel Clinic?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-gray-400 faq-icon"></i>
+                    </button>
+                    <div class="hidden px-6 py-4 bg-gray-50 border-t border-gray-200 text-gray-600 text-sm leading-relaxed faq-content">
+                        Counsel Clinic is a leading online therapy provider in Dubai offering confidential sessions with licensed psychologists.
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden faq-item">
+                    <button class="w-full px-6 py-4 text-left bg-white hover:bg-gray-50 flex justify-between items-center focus:outline-none faq-button">
+                        <span class="font-medium text-gray-900">How does Counsel Clinic work?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-gray-400 faq-icon"></i>
+                    </button>
+                    <div class="hidden px-6 py-4 bg-gray-50 border-t border-gray-200 text-gray-600 text-sm leading-relaxed faq-content">
+                        We match you with a therapist based on your needs. You can then schedule video or audio sessions at your convenience.
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden faq-item">
+                    <button class="w-full px-6 py-4 text-left bg-white hover:bg-gray-50 flex justify-between items-center focus:outline-none faq-button">
+                        <span class="font-medium text-gray-900">How much does therapy at Counsel Clinic cost?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-gray-400 faq-icon"></i>
+                    </button>
+                    <div class="hidden px-6 py-4 bg-gray-50 border-t border-gray-200 text-gray-600 text-sm leading-relaxed faq-content">
+                        Our plans start from 50 USD per week, billed monthly.
+                    </div>
+                </div>
+                 <!-- FAQ Item 4 -->
+                 <div class="border border-gray-200 rounded-lg overflow-hidden faq-item">
+                    <button class="w-full px-6 py-4 text-left bg-white hover:bg-gray-50 flex justify-between items-center focus:outline-none faq-button">
+                        <span class="font-medium text-gray-900">Is Counsel Clinic secure?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-gray-400 faq-icon"></i>
+                    </button>
+                    <div class="hidden px-6 py-4 bg-gray-50 border-t border-gray-200 text-gray-600 text-sm leading-relaxed faq-content">
+                        Yes, we adhere to strict HIPAA and GDPR guidelines to ensure your data is encrypted and safe.
+                    </div>
+                </div>
+                <!-- FAQ Item 5 -->
+                 <div class="border border-gray-200 rounded-lg overflow-hidden faq-item">
+                    <button class="w-full px-6 py-4 text-left bg-white hover:bg-gray-50 flex justify-between items-center focus:outline-none faq-button">
+                        <span class="font-medium text-gray-900">Who can use Counsel Clinic?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-gray-400 faq-icon"></i>
+                    </button>
+                    <div class="hidden px-6 py-4 bg-gray-50 border-t border-gray-200 text-gray-600 text-sm leading-relaxed faq-content">
+                        Anyone over 18 can sign up individually. We also have specialized services for teens (13-17) and couples.
+                    </div>
+                </div>
+            </div>
+            <p class="text-center text-gray-600 mt-8">
+                Couldn't find what you were looking for? <a href="#" class="underline font-semibold text-gray-900">Contact our support</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-gray-800 pb-12 mb-12">
+         <h3 class="font-serif text-2xl font-bold mb-4">Online therapy in Dubai & UAE - Start healing with Counsel Clinic</h3>
+         <div class="text-gray-400 text-sm space-y-4 leading-relaxed">
+             <p>Life is a journey of constant struggles, ups and downs, new experiences, and fast-changing circumstances. It can be overwhelming to deal with unforeseeable life transitions and the constant emotional shifts between happy, sad, anxious, or depressed. At times it can almost feel like the weight of the entire world is on your shoulders.</p>
+             <p>On our darkest days, we all need support. A helping hand, a motivational pick-me-up, or even a simple, reassuring phone call or text message can make all the difference. Navigating through difficult times can be hard, but with the right help, overcoming even the toughest of challenges is possible.</p>
+             <p>At Counsel Clinic, we are redefining therapy in Dubai with a more compassionate and personalized approach that allows all individuals to thrive.</p>
+             <a href="#" class="inline-block text-white underline mt-2">Read more</a>
+         </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+         <h3 class="font-serif text-2xl font-bold mb-6">Trusted therapists for expert therapy & counselling Dubai</h3>
+         <div class="flex flex-wrap gap-2">
+             <span class="px-3 py-2 bg-gray-800 border border-gray-700 rounded text-xs text-gray-300 hover:text-white transition-colors cursor-default">Marriage counselling & couples therapy Dubai</span>
+             <span class="px-3 py-2 bg-gray-800 border border-gray-700 rounded text-xs text-gray-300 hover:text-white transition-colors cursor-default">Anxiety treatment Dubai</span>
+             <span class="px-3 py-2 bg-gray-800 border border-gray-700 rounded text-xs text-gray-300 hover:text-white transition-colors cursor-default">Depression treatment Dubai</span>
+             <span class="px-3 py-2 bg-gray-800 border border-gray-700 rounded text-xs text-gray-300 hover:text-white transition-colors cursor-default">ADHD treatment in Dubai</span>
+             <span class="px-3 py-2 bg-gray-800 border border-gray-700 rounded text-xs text-gray-300 hover:text-white transition-colors cursor-default">Sex therapy Dubai</span>
+             <span class="px-3 py-2 bg-gray-800 border border-gray-700 rounded text-xs text-gray-300 hover:text-white transition-colors cursor-default">Family counselling Dubai</span>
+             <span class="px-3 py-2 bg-gray-800 border border-gray-700 rounded text-xs text-gray-300 hover:text-white transition-colors cursor-default">Addiction counselling Dubai</span>
+             <span class="px-3 py-2 bg-gray-800 border border-gray-700 rounded text-xs text-gray-300 hover:text-white transition-colors cursor-default">Grief counselling Dubai</span>
+             <span class="px-3 py-2 bg-gray-800 border border-gray-700 rounded text-xs text-gray-300 hover:text-white transition-colors cursor-default">OCD treatment Dubai</span>
+         </div>
+      </div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+          <div class="flex items-start space-x-2 text-xs text-gray-400">
+              <span class="font-bold text-yellow-500">⚠</span>
+              <p>If you are in a life threatening situation, don't use this site. Call <a href="#" class="underline text-white">998</a> or use <a href="#" class="underline text-white">these resources</a> to get immediate help.</p>
+          </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="col-span-1">
+           <div class="flex items-center space-x-2 mb-6">
+              <div class="w-8 h-8 rounded-full bg-brand-yellow"></div>
+              <span class="font-serif text-xl font-bold">Counsel Clinic</span>
+           </div>
+        </div>
+        <div>
+           <h4 class="text-sm font-bold uppercase tracking-wider mb-4 text-gray-400">Services</h4>
+           <ul class="space-y-2 text-sm text-gray-400">
+              <li><a href="#" class="hover:text-white">Home</a></li>
+              <li><a href="#" class="hover:text-white">Therapists</a></li>
+              <li><a href="#" class="hover:text-white">Therapy Approaches</a></li>
+              <li><a href="#" class="hover:text-white">Pricing</a></li>
+              <li><a href="#" class="hover:text-white">Contact</a></li>
+           </ul>
+        </div>
+        <div>
+           <h4 class="text-sm font-bold uppercase tracking-wider mb-4 text-gray-400">Legal</h4>
+           <ul class="space-y-2 text-sm text-gray-400">
+              <li><a href="#" class="hover:text-white">Terms and conditions</a></li>
+              <li><a href="#" class="hover:text-white">Editorial policy</a></li>
+              <li><a href="#" class="hover:text-white">Privacy policy</a></li>
+              <li><a href="#" class="hover:text-white">Refund policy</a></li>
+           </ul>
+        </div>
+        <div>
+           <h4 class="text-sm font-bold uppercase tracking-wider mb-4 text-gray-400">Contact</h4>
+           <ul class="space-y-2 text-sm text-gray-400">
+              <li><a href="mailto:support@counselclinic.com" class="hover:text-white">support@counselclinic.com</a></li>
+              <li><a href="tel:+971525609479" class="hover:text-white">+971 52 560 9479</a></li>
+           </ul>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+         <div class="flex space-x-6 mb-4 md:mb-0">
+             <i data-lucide="facebook" class="w-5 h-5 text-gray-400 hover:text-white cursor-pointer"></i>
+             <i data-lucide="instagram" class="w-5 h-5 text-gray-400 hover:text-white cursor-pointer"></i>
+             <i data-lucide="youtube" class="w-5 h-5 text-gray-400 hover:text-white cursor-pointer"></i>
+             <i data-lucide="linkedin" class="w-5 h-5 text-gray-400 hover:text-white cursor-pointer"></i>
+             <i data-lucide="twitter" class="w-5 h-5 text-gray-400 hover:text-white cursor-pointer"></i>
+         </div>
+         <div class="text-xs text-gray-500 text-center md:text-right">
+             <p>Copyright ©2025 Counsel Clinic, a product of TechNexus Platforms Pte Ltd. All rights reserved.</p>
+         </div>
+         <div class="flex space-x-4 mt-4 md:mt-0 text-gray-500">
+            <div class="border border-gray-600 px-2 py-1 text-[10px] rounded">HIPAA</div>
+            <div class="border border-gray-600 px-2 py-1 text-[10px] rounded">SSL</div>
+         </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // FAQ Logic
+        document.querySelectorAll('.faq-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('.faq-icon');
+                content.classList.toggle('hidden');
+                
+                // Remove existing SVG from icon container to re-render
+                icon.innerHTML = '';
+                
+                if (content.classList.contains('hidden')) {
+                   icon.setAttribute('data-lucide', 'plus');
+                } else {
+                   icon.setAttribute('data-lucide', 'minus');
+                }
+                lucide.createIcons();
+            });
+        });
+
+        // Testimonial Logic
+        const testimonials = [
+            { text: "Having never tried therapy before I was initially hesitant but given how helpful friends had found it, I decided to give it a go. Amalina helped me worked through a big life decision in a caring and practical way. I felt immediately comfortable talking to her.", author: "Amalina Yahya", rating: 5 },
+            { text: "Emotional Well Being is critical. Counsel Clinic made it accessible. I highly recommend it.", author: "Tiago Dias", rating: 5 },
+            { text: "Life Transitions are hard, but clarify helps. The best decision I've made this year.", author: "Clarina du Plessis", rating: 5 }
+        ];
+        let currentIdx = 0;
+
+        function updateTestimonial() {
+            const t = testimonials[currentIdx];
+            const textEl = document.getElementById('testimonial-text');
+            textEl.classList.remove('fade-enter-active');
+            
+            // Simple fade effect
+            textEl.style.opacity = '0';
+            setTimeout(() => {
+                textEl.innerText = `"${t.text}"`;
+                textEl.style.opacity = '1';
+            }, 200);
+
+            // Update avatars
+            const avatars = document.querySelectorAll('.testimonial-avatar');
+            avatars.forEach((av, idx) => {
+                const imgContainer = av.querySelector('div');
+                if (idx === currentIdx) {
+                    av.classList.remove('opacity-50');
+                    av.classList.add('opacity-100');
+                    imgContainer.classList.remove('border-transparent');
+                    imgContainer.classList.add('border-brand-yellow');
+                } else {
+                    av.classList.add('opacity-50');
+                    av.classList.remove('opacity-100');
+                    imgContainer.classList.add('border-transparent');
+                    imgContainer.classList.remove('border-brand-yellow');
+                }
+            });
+        }
+
+        function setTestimonial(idx) {
+            currentIdx = idx;
+            updateTestimonial();
+        }
+
+        function nextTestimonial() {
+            currentIdx = (currentIdx + 1) % testimonials.length;
+            updateTestimonial();
+        }
+
+        function prevTestimonial() {
+            currentIdx = (currentIdx - 1 + testimonials.length) % testimonials.length;
+            updateTestimonial();
+        }
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
